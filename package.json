@@ -1,0 +1,34 @@
+{
+  "name": "anak-rantau-simulator",
+  "productName": "Anak Rantau Simulator",
+  "version": "1.0.0",
+  "description": "Anak Rantau Simulator 2.5D - game simulasi kehidupan perantau",
+  "main": "main.js",
+  "author": "Anak Rantau",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "build:win": "electron-builder --win portable",
+    "build:linux": "electron-builder --linux AppImage",
+    "build:all": "electron-builder --win portable --linux AppImage"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.anakrantau.simulator",
+    "productName": "Anak Rantau Simulator",
+    "directories": { "output": "dist" },
+    "files": ["main.js", "app/**/*"],
+    "win": {
+      "target": [{ "target": "portable", "arch": ["x64"] }],
+      "artifactName": "AnakRantauSimulator-${version}-win-x64.${ext}"
+    },
+    "linux": {
+      "target": [{ "target": "AppImage", "arch": ["x64"] }],
+      "category": "Game",
+      "artifactName": "AnakRantauSimulator-${version}-linux-x86_64.${ext}"
+    }
+  }
+}
